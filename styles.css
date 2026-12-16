@@ -1,5 +1,5 @@
 /*
- * Diagonal, tiled student-ID watermark shown behind the quiz content.
+ * Diagonal, tiled student ID and name watermark shown behind the quiz content.
  *
  * The container is fixed and oversized (200% / negative inset) so that once
  * it is rotated there are no empty corners. pointer-events:none lets every
@@ -32,6 +32,14 @@
     white-space: nowrap;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* The student's name, on its own line under the ID number. */
+.local-quizidnumber-wm-name {
+    display: block;
+    font-size: 0.7em;
 }
 
 /* Keep the watermark visible on printed copies of the attempt/review. */

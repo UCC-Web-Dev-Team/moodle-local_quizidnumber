@@ -9,6 +9,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- The watermark now shows the student's name under their ID number, using the
+  site's full name format.
 - `release` job in the CI workflow: pushing a `v*` tag now builds and publishes
   the plugin ZIP automatically, gated on the test matrix passing and on the tag
   matching `$plugin->release` in `version.php`.

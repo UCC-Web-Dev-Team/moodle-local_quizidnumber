@@ -75,7 +75,7 @@ There is no automated test suite yet, so verify manually before opening a PR:
 - [ ] Watermark appears for a student on a quiz **review** page.
 - [ ] Watermark is **absent** for a teacher reviewing that same attempt.
 - [ ] Watermark is absent on non-quiz pages (dashboard, course view).
-- [ ] A user with no `idnumber` sees the "Not set" fallback.
+- [ ] A user with no `idnumber` sees the "Not set" fallback above their name.
 - [ ] The quiz is fully usable — clicking, typing and navigating are unaffected.
 - [ ] Print preview still shows the watermark.
 - [ ] Rendering holds up in Boost and in your site's custom theme, at both

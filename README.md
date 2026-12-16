@@ -2,8 +2,8 @@
 
 [![Moodle Plugin CI](https://github.com/UCC-Web-Dev-Team/moodle-local_quizidnumber/actions/workflows/ci.yml/badge.svg)](https://github.com/UCC-Web-Dev-Team/moodle-local_quizidnumber/actions/workflows/ci.yml)
 
-A Moodle local plugin that overlays a student's ID number as a tiled, diagonal
-watermark across quiz **attempt** and **review** pages.
+A Moodle local plugin that overlays a student's ID number and name as a tiled,
+diagonal watermark across quiz **attempt** and **review** pages.
 
 The watermark makes screenshots and photographs of quiz questions traceable back
 to the account that took the attempt, which discourages sharing question banks
@@ -11,13 +11,14 @@ outside the exam.
 
 ## What it does
 
-- Adds a repeating, rotated watermark of the logged-in user's `idnumber` to
-  `mod-quiz-attempt` and `mod-quiz-review` pages.
+- Adds a repeating, rotated watermark of the logged-in user's `idnumber`, with
+  their full name on the line below, to `mod-quiz-attempt` and
+  `mod-quiz-review` pages.
 - Shows the watermark **only to students**. Any user with the
   `mod/quiz:viewreports` capability (teachers, managers, admins) is excluded, so
   a teacher reviewing an attempt never sees a watermark.
-- Falls back to a "Not set" string when the user has no ID number on their
-  profile.
+- Shows "Not set" in place of the ID number, still followed by the name, when
+  the user has no ID number on their profile.
 - Is purely visual: `pointer-events: none` means every click and keypress passes
   straight through to the quiz.
 - Stays visible when a page is printed or saved to PDF.
@@ -158,7 +159,9 @@ correct path.
 
 ## Setup after install
 
-The watermark shows each user's `idnumber` field. If your users don't have one:
+The watermark shows each user's `idnumber` field and full name. The name follows
+the site's **Full name format** setting. If your
+users don't have an ID number:
 
 - Set it per user under **Site administration → Users → Browse list of users →
   *user* → Edit profile → Optional → ID number**.
@@ -167,7 +170,7 @@ The watermark shows each user's `idnumber` field. If your users don't have one:
 - If your accounts come from LDAP, SAML or an external database, map the source
   attribute to `idnumber` in the auth plugin's data-mapping settings.
 
-Users without an ID number see the "Not set" placeholder instead.
+Users without an ID number see "Not set" above their name instead.
 
 ## How it works
 
@@ -186,8 +189,8 @@ Users without an ID number see the "Not set" placeholder instead.
 On every page load Moodle fires
 `before_standard_top_of_body_html_generation`. The callback checks the page type
 and the user's capabilities, then emits a fixed-position `div` containing 240
-repeated spans of the ID number. CSS rotates the container −30° and oversizes it
-to 200% so no corner is left empty; surplus tiles are clipped.
+repeated spans of the ID number and name. CSS rotates the container −30°
+and oversizes it to 200% so no corner is left empty; surplus tiles are clipped.
 
 The overlay is marked `aria-hidden="true"` so screen readers ignore it.
 
@@ -198,7 +201,8 @@ Edit `styles.css` and purge caches afterwards.
 - **Opacity / colour** — `.local-quizidnumber-wm-item { color: rgba(128, 128, 128, 0.12); }`.
   Raise the alpha to make it more visible, lower it to make it subtler. The
   `@media print` block sets its own, slightly stronger value.
-- **Text size** — `font-size` on the same rule.
+- **Text size** — `font-size` on the same rule; the name is sized relative to it
+  in `.local-quizidnumber-wm-name`.
 - **Density** — the `gap` on `.local-quizidnumber-watermark`, and
   `WATERMARK_TILES` in `classes/hook_callbacks.php`.
 - **Angle** — `transform: rotate(-30deg)` on the container.
@@ -209,13 +213,13 @@ it survives updates.
 
 ## Privacy
 
-The plugin stores no personal data. It reads the `idnumber` already held on the
-user's own profile and renders it back to that same user, so there is nothing to
+The plugin stores no personal data. It reads the `idnumber` and name already held
+on the user's own profile and renders it back to that same user, so there is nothing to
 export or delete. `classes/privacy/provider.php` declares this to the Moodle
 privacy API.
 
-Note that the watermark makes an ID number visible on screen, which matters if
-students take quizzes in a shared or invigilated space where others can see the
+Note that the watermark makes an ID number and name visible on screen, which
+matters if students take quizzes in a shared or invigilated space where others can see the
 display.
 
 ## Limitations
@@ -224,7 +228,7 @@ display.
 - The watermark is client-side CSS and can be removed with browser dev tools by
   a determined user. It is a deterrent against casual sharing, not a hard
   control.
-- Very long ID numbers may look crowded at the default tile spacing.
+- Very long ID numbers or names may look crowded at the default tile spacing.
 
 ## Troubleshooting
 

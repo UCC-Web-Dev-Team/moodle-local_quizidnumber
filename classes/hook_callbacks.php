@@ -27,17 +27,17 @@ namespace local_quizidnumber;
 use core\hook\output\before_standard_top_of_body_html_generation;
 
 /**
- * Callbacks that inject the student ID number into quiz pages.
+ * Callbacks that inject the student ID number and name into quiz pages.
  */
 class hook_callbacks {
-    /** @var string[] Page types where the ID number should be shown. */
+    /** @var string[] Page types where the watermark should be shown. */
     private const TARGET_PAGETYPES = ['mod-quiz-attempt', 'mod-quiz-review'];
 
     /** @var int Number of repeated watermark tiles used to fill the page. */
     private const WATERMARK_TILES = 240;
 
     /**
-     * Inject the attempt owner's ID number near the top of the body
+     * Inject the attempt owner's ID number and name near the top of the body
      * on quiz attempt and review pages.
      *
      * @param before_standard_top_of_body_html_generation $hook
@@ -54,20 +54,21 @@ class hook_callbacks {
 
         // Only students see the watermark. Anyone who can grade or view the
         // quiz reports (teachers, managers, admins) is excluded, so a teacher
-        // reviewing a student's attempt is never watermarked with an ID number.
+        // reviewing a student's attempt is never watermarked.
         if (has_capability('mod/quiz:viewreports', $PAGE->context)) {
             return;
         }
 
         // A non-privileged user can only ever reach the attempt or review page
-        // for their *own* attempt, so the watermark is simply their ID number.
+        // for their *own* attempt, so the watermark is simply their own details.
         $idnumber = trim((string) ($USER->idnumber ?? ''));
         if ($idnumber === '') {
             $idnumber = get_string('noidnumber', 'local_quizidnumber');
         }
 
-        // Show just the ID number itself — no label prefix.
-        $text = s($idnumber);
+        // Each tile is the ID number with the student's name on the line below.
+        // Names follow the site's own full name format setting.
+        $text = s($idnumber) . \html_writer::span(s(fullname($USER)), 'local-quizidnumber-wm-name');
 
         // Build a tiled, repeated watermark that the CSS rotates diagonally
         // across the whole page. The number of tiles is generous so the
