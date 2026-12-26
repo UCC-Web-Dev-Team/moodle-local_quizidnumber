@@ -7,6 +7,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-26
+
+The watermark now identifies students by name as well as ID number. Run the
+upgrade (**Site administration → Notifications**) and purge caches after
+installing, so the new styles are picked up.
+
 ### Added
 
 - The watermark now shows the student's name under their ID number, using the
@@ -28,6 +34,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   three installation methods separately, explains what each command clears, and
   warns that `git submodule deinit -f` discards uncommitted edits inside the
   plugin directory.
+
+### Notes
+
+- Plugin version: `2026122600`.
+- Releases are now built by the workflow; this is the first one published that
+  way.
 
 ## [1.0.3] — 2026-08-08
 

@@ -95,9 +95,9 @@ when it was added. To pin it to a released version:
 
 ```bash
 git -C $LOCALDIR/quizidnumber fetch --tags
-git -C $LOCALDIR/quizidnumber checkout v1.0.3
+git -C $LOCALDIR/quizidnumber checkout v1.1.0
 git add $LOCALDIR/quizidnumber
-git commit -m "Pin local_quizidnumber to v1.0.3"
+git commit -m "Pin local_quizidnumber to v1.1.0"
 ```
 
 **Cloning a Moodle root that already has the submodule:**
@@ -112,9 +112,9 @@ git submodule update --init --recursive
 
 ```bash
 git -C $LOCALDIR/quizidnumber fetch --tags
-git -C $LOCALDIR/quizidnumber checkout v1.1.0
+git -C $LOCALDIR/quizidnumber checkout v1.2.0
 git add $LOCALDIR/quizidnumber
-git commit -m "Update local_quizidnumber to v1.1.0"
+git commit -m "Update local_quizidnumber to v1.2.0"
 ```
 
 Then visit **Site administration → Notifications** to run the upgrade.
@@ -130,7 +130,7 @@ Use this if your Moodle root is not under version control.
 cd /path/to/moodle/$LOCALDIR      # e.g. .../moodle/local or .../moodle/public/local
 git clone git@github.com:UCC-Web-Dev-Team/moodle-local_quizidnumber.git quizidnumber
 cd quizidnumber
-git checkout v1.0.3
+git checkout v1.1.0
 ```
 
 ### Option 3 — ZIP upload

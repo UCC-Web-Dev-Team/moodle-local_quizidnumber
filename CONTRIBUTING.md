@@ -83,22 +83,17 @@ There is no automated test suite yet, so verify manually before opening a PR:
 
 ## Releasing
 
-Maintainers only.
+Maintainers only. Releases are built and published by the CI workflow; there
+is no manual packaging step.
 
 1. Bump `$plugin->version` and `$plugin->release` in `version.php`.
 2. Move the *Unreleased* changelog entries under the new version heading with a
-   date.
-3. Commit, then tag: `git tag -a vX.Y.Z -m "vX.Y.Z"`.
-4. `git push origin main --follow-tags`.
-5. Build the package — the ZIP must contain a top-level `quizidnumber/` folder:
-
-   ```bash
-   cd /path/to/moodle/local
-   zip -r local_quizidnumber.zip quizidnumber \
-     -x 'quizidnumber/.git/*' 'quizidnumber/.git' '*/.DS_Store'
-   ```
-
-6. Create a GitHub release on the tag and attach the ZIP.
+   date. That section becomes the release notes.
+3. Commit and push to `main`, then tag and push the tag:
+   `git tag -a vX.Y.Z -m "local_quizidnumber X.Y.Z" && git push origin vX.Y.Z`.
+4. The workflow runs the full test matrix, checks the tag matches
+   `$plugin->release`, builds `local_quizidnumber.zip` and publishes the
+   release. See [Cutting a release](README.md#cutting-a-release) for details.
 
 ## License
 
